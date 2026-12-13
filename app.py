@@ -5,7 +5,7 @@ import streamlit as st
 from sentence_transformers import SentenceTransformer
 
 st.set_page_config(
-    page_title="Pencarian Berita Hibrid (3.000 Data)",
+    page_title="Pencarian Berita Berbahasa Indonesia",
     page_icon="📰",
     layout="wide",
 )
@@ -15,7 +15,9 @@ MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 @st.cache_data
 def load_korpus():
-    df = pd.read_csv("korpus_berita_3000_preprocessing.csv", sep=";", encoding="utf-8-sig")
+    df = pd.read_csv(
+        "korpus_berita_3000_preprocessing.csv", sep=";", encoding="utf-8-sig"
+    )
     for col in ["judul", "isi", "rubrik", "url"]:
         df[col] = df[col].fillna("").astype(str)
     return df
@@ -33,12 +35,12 @@ def load_indeks():
 df = load_korpus()
 bm25, doc_embeddings, model = load_indeks()
 
-st.title("Pencarian Berita Hibrid: BM25 + Dense Retrieval via RRF")
-st.caption(f"Korpus Antara News — {len(df)} dokumen terindeks")
+st.title("Pencarian Berita Berbahasa Indonesia")
+st.caption("3.000 berita Antara News · Pencarian hibrid BM25 + Dense (RRF)")
 
 query = st.text_input(
     "Masukkan Kueri Pencarian Berita:",
-    placeholder="Contoh: surabaya, ekonomi digital, banjir...",
+    placeholder="Contoh: umkm, surabaya, ekonomi digital...",
 )
 top_k = st.slider("Jumlah Hasil Dokumen Teratas (Top-K):", 1, 10, 5)
 rrf_k = 60
